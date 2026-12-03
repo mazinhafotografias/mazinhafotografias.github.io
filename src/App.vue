@@ -58,7 +58,7 @@
       </button>
     </transition>
 
-    <audio ref="backgroundMusic" loop>
+    <audio ref="backgroundMusic" loop preload="none">
       <source src="/musica-fundo.mp3" type="audio/mpeg">
         Seu navegador não suporta o elemento de áudio.
     </audio>
@@ -87,19 +87,9 @@
 
 <script>
 import logo from '../src/assets/logo3.png'
-import Sobre from '@/view/Sobre.vue'
-import Trabalhos from '@/view/Trabalhos.vue'
-import Contato from '@/view/Contato.vue'
-import Social from '@/view/Social.vue'
 
 export default {
   name: 'App',
-  components: {
-    Sobre,
-    Trabalhos,
-    Contato,
-    Social
-  },
   data() {
     return {
       navMobileAberto: false,

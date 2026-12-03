@@ -9,7 +9,7 @@
     <div class="galeria-grid">
       <router-link v-for="album in albuns" :key="album.id" :to="album.url" class="album-card">
         
-        <img :src="album.imagemCapa" :alt="album.titulo" class="album-imagem" />
+        <img :src="album.imagemCapa" :alt="album.titulo" class="album-imagem" loading="lazy" decoding="async" />
         
         <div class="album-overlay">
           <h3 class="album-titulo">{{ album.titulo }}</h3>

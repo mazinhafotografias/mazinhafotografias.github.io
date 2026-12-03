@@ -41,7 +41,7 @@ const routes = [
   {
     path: '/trabalhos/externo',
     name: 'Externo',
-    component: () => import('./view/albuns/Externo.vue')
+    component: () => import('./view/albuns/externo.vue')
   },
   {
     path: '/trabalhos/formatura',

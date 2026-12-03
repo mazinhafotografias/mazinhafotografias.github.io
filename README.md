@@ -1,5 +1,35 @@
-# Vue 3 + Vite
+# Mazinha Fotografias
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Site da fotógrafa Mazinha (Quixadá-CE): https://mazinhafotografias.com.br
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+Feito com Vue 3 + Vite e hospedado no GitHub Pages.
+
+## Como publicar
+
+Basta dar **push no branch `main`**. O GitHub Actions (`.github/workflows/deploy.yml`)
+faz o build e publica no branch `gh-pages` sozinho, em 1 a 2 minutos.
+Para acompanhar, abra a aba **Actions** do repositório.
+
+> Ainda dá para publicar manualmente com `npm run deploy`, mas não é mais necessário.
+
+## Rodar no computador
+
+```bash
+npm install
+npm run dev       # abre o site em http://localhost:5173
+npm run build     # gera a versão final em dist/
+```
+
+## Fotos
+
+- Coloque as fotos em `src/assets/<álbum>/` (ex.: `src/assets/casamento/`).
+- Antes de todo build, `scripts/otimizar-imagens.mjs` reduz automaticamente as fotos
+  grandes (até 1920 px no lado maior). Pode mandar a foto original da câmera.
+- Para otimizar sem fazer build: `npm run otimizar` (e depois faça commit das fotos já reduzidas).
+
+## Domínio
+
+- `mazinhafotografias.com.br` está registrado no Registro.br. **Renovar antes de 04/08/2027.**
+- O arquivo `public/CNAME` mantém o domínio configurado a cada publicação. Não apague esse arquivo.
+- DNS (no Registro.br): registros A para 185.199.108.153, .109.153, .110.153 e .111.153,
+  e `www` como CNAME para `mazinhafotografias.github.io`.

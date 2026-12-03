@@ -158,7 +158,7 @@ export default {
   font-size: 0.93rem; /* fonte menor */
   color: #333;
   line-height: 1.6;
-  font-family: 'HighEmpathy', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   text-align: center;
 }
 .sobre-texto p {
@@ -275,16 +275,6 @@ export default {
     width: 26px;
     height: 26px;
   }
-}
-</style>
-
-<style>
-@font-face {
-  font-family: 'HighEmpathy';
-  src: url('/src/fonts/HighEmpathy.woff2') format('woff2'),
-       url('/src/fonts/HighEmpathy.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
 }
 </style>
 

@@ -8,7 +8,7 @@
 
     <main class="fotos-grid">
       <div v-for="(foto, index) in fotos" :key="index" class="foto-item">
-        <img :src="foto" alt="Foto Externa">
+        <img :src="foto" alt="Foto Externa" loading="lazy" decoding="async">
       </div>
     </main>
   </div>
