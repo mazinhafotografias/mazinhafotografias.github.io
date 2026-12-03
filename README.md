@@ -22,7 +22,10 @@ npm run build     # gera a versão final em dist/
 
 ## Fotos
 
-- Coloque as fotos em `src/assets/<álbum>/` (ex.: `src/assets/casamento/`).
+- Coloque as fotos em `src/assets/<álbum>/` (ex.: `src/assets/casamento/`). Todas as fotos da
+  pasta aparecem no álbum, em ordem de nome (foto1, foto2, ..., foto10). Não precisa mexer em código.
+- Título, texto e capa de cada álbum ficam em `src/data/albuns.js`. Para criar um álbum novo,
+  crie a pasta e adicione um item nessa lista.
 - Antes de todo build, `scripts/otimizar-imagens.mjs` reduz automaticamente as fotos
   grandes (até 1920 px no lado maior). Pode mandar a foto original da câmera.
 - Para otimizar sem fazer build: `npm run otimizar` (e depois faça commit das fotos já reduzidas).

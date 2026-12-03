@@ -7,87 +7,25 @@
     </div>
 
     <div class="galeria-grid">
-      <router-link v-for="album in albuns" :key="album.id" :to="album.url" class="album-card">
-        
-        <img :src="album.imagemCapa" :alt="album.titulo" class="album-imagem" loading="lazy" decoding="async" />
-        
+      <router-link v-for="album in albuns" :key="album.pasta" :to="'/trabalhos/' + album.pasta" class="album-card">
+        <img :src="album.capa" :alt="album.titulo" class="album-imagem" loading="lazy" decoding="async" />
         <div class="album-overlay">
-          <h3 class="album-titulo">{{ album.titulo }}</h3>
+          <h3 class="album-titulo">{{ album.cartao }}</h3>
           <span class="album-icona">+</span>
         </div>
-
       </router-link>
     </div>
   </section>
 </template>
 
 <script>
-// Importe as imagens de capa que você vai usar.
-// Crie uma pasta como 'src/assets/trabalhos/' e coloque suas imagens lá.
-import capaGestante from '@/assets/trabalhos/capa-gestante.jpg';
-import capaNewborn from '@/assets/trabalhos/capa-newborn.jpg';
-import capaCasamento from '@/assets/trabalhos/capa-casamento.jpg';
-import capaEstudio from '@/assets/trabalhos/capa-estudio.jpg';
-import capaExterno from '@/assets/trabalhos/capa-externo.jpg';
-import capaAniversario from '@/assets/trabalhos/capa-aniversario.jpg';
-import capaABC from '@/assets/trabalhos/capa-abc.jpg';
-import capaFormatura from '@/assets/trabalhos/capa-formatura.jpg';
+// Os álbuns (capa, título, texto) ficam em src/data/albuns.js
+import { albuns } from '@/data/albuns.js';
 
 export default {
   name: 'Trabalhos',
   data() {
-    return {
-      albuns: [
-        {
-          id: 1,
-          titulo: 'ABC',
-          imagemCapa: capaABC,
-          url: '/trabalhos/abc'
-        },
-        {
-          id: 2,
-          titulo: 'ANIVERSÁRIO',
-          imagemCapa: capaAniversario,
-          url: '/trabalhos/aniversario'
-        },
-        {
-          id: 3,
-          titulo: 'CASAMENTO',
-          imagemCapa: capaCasamento,
-          url: '/trabalhos/casamento'
-        },
-        {
-          id: 4,
-          titulo: 'ENSAIO EM ESTÚDIO',
-          imagemCapa: capaEstudio,
-          url: '/trabalhos/estudio'
-        },
-        {
-          id: 5,
-          titulo: 'ENSAIO EXTERNO',
-          imagemCapa: capaExterno,
-          url: '/trabalhos/externo'
-        },
-        {
-          id: 6,
-          titulo: 'FORMATURA',
-          imagemCapa: capaFormatura,
-          url: '/trabalhos/formatura'
-        },
-        {
-          id: 7,
-          titulo: 'ENSAIO GESTANTE',
-          imagemCapa: capaGestante,
-          url: '/trabalhos/gestante'
-        },
-        {
-          id: 8,
-          titulo: 'NEWBORN',
-          imagemCapa: capaNewborn,
-          url: '/trabalhos/newborn'
-        }
-      ]
-    };
+    return { albuns };
   }
 };
 </script>
