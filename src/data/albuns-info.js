@@ -41,10 +41,10 @@ export const albunsInfo = [
   },
   {
     pasta: 'religioso',
-    cartao: 'Crisma e Comunhão',
-    titulo: 'Crisma e Primeira Comunhão',
+    cartao: 'Batizado, Crisma e Comunhão',
+    titulo: 'Batizado, Crisma e Primeira Comunhão',
     capa: 'foto2.jpg',
-    descricao: 'Momentos de fé que marcam a vida inteira. Registro com respeito e delicadeza cada gesto da celebração, para que a emoção desse dia fique guardada para sempre na família.',
+    descricao: 'Momentos de fé que marcam a vida inteira, do batizado à crisma. Registro com respeito e delicadeza cada gesto da celebração, para que a emoção desse dia fique guardada para sempre na família.',
   },
   {
     pasta: 'casamento',

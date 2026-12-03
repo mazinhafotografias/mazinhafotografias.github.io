@@ -9,11 +9,11 @@ const MARCA = 'Mazinha Fotografias';
 export const paginas = {
   '/': {
     titulo: `${MARCA} | Fotógrafa em Quixadá-CE`,
-    descricao: 'Mazinha Fotografias: mais de 25 anos eternizando histórias em Quixadá-CE. Gestante, newborn, aniversários, ABC, formaturas, casamentos, crisma e ensaios. Agende pelo WhatsApp.',
+    descricao: 'Mazinha Fotografias: mais de 25 anos eternizando histórias em Quixadá-CE. Gestante, newborn, aniversários, ABC, formaturas, casamentos, batizados, crisma e ensaios. Agende pelo WhatsApp.',
   },
   '/trabalhos': {
     titulo: `Trabalhos | ${MARCA} - Quixadá-CE`,
-    descricao: 'Confira uma amostra das mais de 10.000 histórias eternizadas pela fotógrafa Mazinha em Quixadá-CE: aniversários, ABC, crisma, ensaios em estúdio e muito mais.',
+    descricao: 'Confira uma amostra das mais de 10.000 histórias eternizadas pela fotógrafa Mazinha em Quixadá-CE: aniversários, ABC, batizado, crisma, ensaios em estúdio e muito mais.',
   },
   '/sobre': {
     titulo: `Sobre mim | ${MARCA}`,
