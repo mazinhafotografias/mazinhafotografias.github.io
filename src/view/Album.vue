@@ -43,7 +43,7 @@
 </template>
 
 <script>
-import { buscarAlbum, fotosDoAlbum } from '@/data/albuns.js';
+import { buscarAlbum } from '@/data/albuns.js';
 
 export default {
   name: 'Album',
@@ -58,7 +58,7 @@ export default {
       return buscarAlbum(this.pasta);
     },
     fotos() {
-      return fotosDoAlbum(this.pasta);
+      return this.album ? this.album.fotos : [];
     },
   },
   watch: {

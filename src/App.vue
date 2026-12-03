@@ -16,13 +16,13 @@
           <div class="nav-group nav-dir">
             <router-link to="/sobre" class="nav-link" @click.native="fecharNavMobile">Sobre mim</router-link>
           </div>
-          <a href="https://www.facebook.com/mazinha.nogueira" target="_blank" rel="noopener" class="icon-link">
+          <a href="https://www.facebook.com/mazinha.nogueira" target="_blank" rel="noopener" class="icon-link" aria-label="Facebook">
             <svg width="22" height="22" viewBox="0 0 24 24">
               <path fill="#1877F3" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 10.995 10.125 11.854v-8.385H7.078V12.07h3.047V9.412c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.513c-1.491 0-1.956.925-1.956 1.874v2.265h3.328l-.532 3.472h-2.796v8.385C19.612 23.068 24 18.092 24 12.073"/>
               <path fill="#FFF" d="M16.671 15.542l.532-3.472h-3.328v-2.265c0-.949.465-1.874 1.956-1.874h1.513V5.978s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.658H7.078v3.462h3.047v8.385a12.07 12.0 0 0 0 1.875.144c.637 0 1.262-.05 1.875-.144v-8.385h2.796z"/>
             </svg>
           </a>
-          <a href="https://instagram.com/mazinhafotografias" target="_blank" rel="noopener" class="icon-link">
+          <a href="https://instagram.com/mazinhafotografias" target="_blank" rel="noopener" class="icon-link" aria-label="Instagram">
             <svg width="22" height="22" viewBox="0 0 24 24">
               <radialGradient id="insta-gradient" cx="1.5" cy="1.5" r="1.5" gradientTransform="matrix(8 0 0 8 4 4)" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#f9ce34"/>
@@ -32,7 +32,7 @@
               <path fill="url(#insta-gradient)" d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.974-.974 2.241-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.775.131 4.602.414 3.635 1.381c-.967.967-1.25 2.14-1.309 3.417C2.013 8.332 2 8.741 2 12c0 3.259.013 3.668.072 4.948.059 1.277.342 2.45 1.309 3.417.967.967 2.14 1.25 3.417 1.309C8.332 23.987 8.741 24 12 24c3.259 0 3.668-.013 4.948-.072 1.277-.059 2.45-.342 3.417-1.309.967-.967 1.25-2.14 1.309-3.417.059-1.28.072-1.689.072-4.948 0-3.259-.013-3.668-.072-4.948-.059-1.277-.342-2.45-1.309-3.417-.967-.967-2.14-1.25-3.417-1.309C15.668.013 15.259 0 12 0zm0 5.838A6.162 6.162 0 0 0 5.838 12 6.162 6.162 0 0 0 12 18.162 6.162 6.162 0 0 0 18.162 12 6.162 6.162 0 0 0 12 5.838zm0 10.162A4 4 0 1 1 12 8a4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/>
             </svg>
           </a>
-          <a href="https://wa.me/5588999563800" target="_blank" rel="noopener" class="icon-link">
+          <a :href="whatsapp" target="_blank" rel="noopener" class="icon-link" aria-label="WhatsApp">
             <svg width="22" height="22" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="12" fill="#25D366"/>
               <path fill="#FFF" d="M10.52 3.48A11.78 11.78 0 0 0 12.01.25C6.13.25 1.01 5.37 1.01 11.25c0 1.99.52 3.94 1.51 5.67L.25 23.75l7.01-2.23a11.2 11.2 0 0 0 4.75 1.09h.01c5.88 0 10.99-5.12 10.99-11S18.89.25 12.01.25zm0 20.5c-1.53 0-3.03-.37-4.37-1.08l-.31-.16-4.16 1.32 1.36-4.05-.2-.32A9.25 9.25 0 0 1 2.01 11.25c0-5.01 4.08-9.09 9.09-9.09 5.01 0 9.09 4.08 9.09 9.09 0 5.01-4.08 9.09-9.09 9.09zm5.13-6.54c-.28-.14-1.65-.81-1.9-.9-.25-.09-.43-.14-.61.14-.18.28-.7.9-.86 1.08-.16.18-.32.2-.6.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.34.42-.51.14-.17.18-.29.28-.48.09-.19.05-.36-.02-.5-.07-.14-.61-1.47-.84-2.01-.22-.54-.45-.47-.61-.48-.16-.01-.36-.01-.56-.01-.19 0-.5.07-.76.36-.26.29-1 1-.97 2.43.03 1.43 1.04 2.81 1.19 3 .15.19 2.05 3.14 5.01 4.28.7.3 1.25.48 1.68.61.71.23 1.36.2 1.87.12.57-.09 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.11-.25-.18-.53-.32z"/>
@@ -42,7 +42,7 @@
         <router-link to="/" class="logo-mobile-header">
           <img :src="logo" alt="Mazinha Fotografias" class="logo-img-mobile"/>
         </router-link>  
-        <button class="btn-mobile-nav" @click="navMobileAberto = !navMobileAberto" v-if="mostrarBotaoMobile">
+        <button class="btn-mobile-nav" :aria-label="navMobileAberto ? 'Fechar menu' : 'Abrir menu'" @click="navMobileAberto = !navMobileAberto" v-if="mostrarBotaoMobile">
           <span v-if="!navMobileAberto">☰</span>
           <span v-else>✕</span>
         </button>
@@ -50,8 +50,13 @@
 
     </header>
     <router-view />
+    <Rodape />
+
+    <a :href="whatsapp" target="_blank" rel="noopener" class="btn-whatsapp-flutuante" aria-label="Agendar pelo WhatsApp">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43a9.43 9.43 0 0 1 9.43 9.44c0 5.2-4.23 9.43-9.44 9.43M20.07 3.98A11.27 11.27 0 0 0 12.05.66C5.8.66.72 5.74.72 11.99c0 2 .52 3.95 1.52 5.66L.62 23.5l5.99-1.57a11.3 11.3 0 0 0 5.43 1.38h.01c6.25 0 11.33-5.08 11.33-11.33 0-3.03-1.18-5.87-3.31-8.01"/></svg>
+    </a>
     <transition name="fade">
-      <button v-if="showScrollButton" @click="scrollToTop" class="btn-scroll-top">
+      <button v-if="showScrollButton" @click="scrollToTop" class="btn-scroll-top" aria-label="Voltar ao topo">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 19V5M5 12l7-7 7 7"/>
         </svg>
@@ -76,7 +81,7 @@
       >
       </transition>
       
-      <button @click="toggleMusic" class="btn-music-toggle">
+      <button @click="toggleMusic" class="btn-music-toggle" :aria-label="isMusicPlaying ? 'Pausar música' : 'Tocar música'">
         <svg v-if="!isMusicPlaying" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
         <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
       </button>
@@ -87,13 +92,17 @@
 
 <script>
 import logo from '../src/assets/logo3.png'
+import Rodape from '@/components/Rodape.vue'
+import { linkWhatsapp } from '@/data/contato.js'
 
 export default {
   name: 'App',
+  components: { Rodape },
   data() {
     return {
       navMobileAberto: false,
       logo,
+      whatsapp: linkWhatsapp(),
       isMobile: window.innerWidth <= 900,
       showScrollButton: false,
       isMusicPlaying: false,
@@ -285,81 +294,6 @@ body {
   background: #f7f7f7;
 }
 
-.footer-custom {
-  position: relative;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  max-width: 100vw;
-  background: linear-gradient(90deg, rgba(190,172,68,0.85) 0%, rgba(225,235,255,0.85) 50%, rgba(112,154,209,0.85) 100%);
-  z-index: 100;
-  padding: 0;
-  border-top: 1.5px solid #f3e6e6;
-  box-shadow: 0 -2px 16px rgba(238, 7, 7, 0.1);
-  overflow-x: hidden;
-}
-
-.footer-content {
-  max-width: auto;
-  margin: 0;
-  padding: 0.7rem 6.5rem 0.7rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.footer-social {
-  display: flex;
-  gap: 2.2rem;
-  margin-bottom: 0.2rem;
-}
-
-.footer-social a {
-  display: flex;
-  align-items: center;
-  border-radius: 50%;
-  transition: background 0.18s;
-  padding: 0.1rem;
-  background: none;
-}
-
-.footer-social a:hover {
-  background: #f3e6e6;
-}
-
-.footer-social svg {
-  width: 22px;
-  height: 22px;
-}
-
-.footer-info {
-  text-align: center;
-  font-size: 1rem;
-  color: #222;
-  display: flex;
-  gap: 0.7rem;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Inter', Arial, sans-serif;
-  font-weight: 400;
-}
-
-.footer-dot {
-  font-size: 1.2em;
-  color: #bbb;
-}
-
-.footer-info a {
-  color: #c77b7b;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.footer-info a:hover {
-  text-decoration: underline;
-}
-
 /* Espaço inferior para não esconder conteúdo atrás do rodapé */
 #app {
   padding-bottom: 60px;
@@ -489,12 +423,6 @@ body {
     font-size: 0.97rem;
     padding: 0.3rem 0.7rem;
   }
-  .footer-content {
-    padding: 0.3rem 0.2rem;
-  }
-  .footer-info {
-    font-size: 0.87rem;
-  }
   #app {
     padding-bottom: 60px;
   }
@@ -506,7 +434,7 @@ body {
 
 .btn-scroll-top {
   position: fixed; /* Fixa o botão na tela */
-  bottom: 2rem;    /* Distância da base */
+  bottom: 6.5rem;  /* acima do botão do WhatsApp */
   right: 2rem;     /* Distância da direita */
   z-index: 100;    /* Garante que fique sobre outros elementos */
   
@@ -595,4 +523,36 @@ body {
   margin-bottom: 3.5rem;
 }
 
+
+/* ===== Botão flutuante do WhatsApp ===== */
+.btn-whatsapp-flutuante {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, background-color 0.2s;
+  animation: whatsapp-pulso 2.5s ease-out 1.5s 2;
+}
+.btn-whatsapp-flutuante:hover {
+  background: #1ebe5a;
+  color: #fff;
+  transform: scale(1.08);
+}
+@keyframes whatsapp-pulso {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+  100% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+}
+@media (max-width: 600px) {
+  .btn-whatsapp-flutuante { bottom: 1.2rem; right: 1.2rem; width: 56px; height: 56px; }
+  .btn-scroll-top { bottom: 5.4rem; right: 1.5rem; width: 44px; height: 44px; }
+}
 </style>

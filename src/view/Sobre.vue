@@ -10,10 +10,10 @@
             Olá, querido cliente!
           </p>
           <p>
-            Me chamo Mazinha, e comecei minha caminhada na fotografia pouco antes dos anos 2000. Foi na <strong><i>Art Cores Digital</i></strong>, com meu irmão e professor Erismá fotografo, que tive minha primeira grande escola. Aprendi muito, cresci como profissional e descobri que era isso mesmo que eu queria pra minha vida.
+            Me chamo Mazinha, e comecei minha caminhada na fotografia pouco antes dos anos 2000. Foi na <strong><i>Art Cores Digital</i></strong>, com meu irmão e professor, o fotógrafo Erismá, que tive minha primeira grande escola. Aprendi muito, cresci como profissional e descobri que era isso mesmo que eu queria pra minha vida.
           </p>
           <p>
-            Desde então, já são mais de 20 anos vivendo esse mundo da fotografia. Muita coisa mudou, onde saímos dos filmes revelados e entramos na era digital, e fui acompanhando tudo com curiosidade, dedicação e a vontade de continuar aprendendo sempre. E olha... sigo com a mesma energia de quando comecei.
+            Desde então, já são mais de 25 anos vivendo esse mundo da fotografia. Muita coisa mudou, onde saímos dos filmes revelados e entramos na era digital, e fui acompanhando tudo com curiosidade, dedicação e a vontade de continuar aprendendo sempre. E olha... sigo com a mesma energia de quando comecei.
           </p>
           <p>
             Sou uma pessoa simples, amiga, prestativa, temente a Deus e apaixonada pela minha família. Gosto de conversar, brincar, ouvir histórias e, principalmente, estar perto das pessoas. Acho que é por isso que consigo me conectar tão bem com vocês e isso vai muito além da câmera.
@@ -56,7 +56,7 @@
             </a>
           </li>
           <li>
-            <a href="mailto:mazinhaartcores@gmail.com" target="_blank" ref="noopener" class="sidebar-link">
+            <a href="mailto:mazinhaartcores@gmail.com" target="_blank" rel="noopener" class="sidebar-link">
               <span class="sidebar-icon">
                 <!-- Email SVG -->
                 <svg width="22" height="22" viewBox="0 0 24 24">
@@ -67,14 +67,14 @@
             </a>
           </li>
           <li>
-            <a href="https://wa.me/5588999563800" target="_blank" ref="noopener" class="sidebar-link">
+            <a :href="whatsapp" target="_blank" rel="noopener" class="sidebar-link">
               <span class="sidebar-icon">
                 <!-- Celular SVG -->
                 <svg width="22" height="22" viewBox="0 0 24 24">
                   <path fill="#25D366" d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a2 2 0 0 1-2 2C7.61 22 2 16.39 2 9a2 2 0 0 1 2-2h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z"/>
                 </svg>
               </span>
-              <span>88 9 99563800 </span>
+              <span>{{ telefone }} </span>
               <span> </span>
               <svg width="22" height="22" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="12" fill="#25D366"/>
@@ -83,7 +83,7 @@
             </a>
           </li>
           <li>
-            <a href="https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Eneas+de+Lima,+1725,+centro+Quixada" 
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Eneas+de+Lima,+1725,+Centro,+Quixad%C3%A1+CE" 
               target="_blank" 
               rel="noopener" 
               class="sidebar-link">
@@ -93,7 +93,7 @@
                   <path fill="#709ad1" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
                 </svg>
               </span>
-              <span>Rua Francisco Eneas de Lima, 1725, centro Quixada - CEP: 63900-061</span>
+              <span>Rua Francisco Enéas de Lima, 1725, Centro, Quixadá-CE - CEP: 63900-061</span>
             </a>
           </li>
         </ul>
@@ -103,13 +103,16 @@
 </template>
 
 <script>
-import mazinhaImg from '/src/assets/mazinha.jpg'; // ajuste o nome se necessário
+import mazinhaImg from '/src/assets/mazinha.jpg';
+import { contato, linkWhatsapp } from '@/data/contato.js';
 
 export default {
   name: 'Sobre',
   data() {
     return {
-      mazinhaImg
+      mazinhaImg,
+      whatsapp: linkWhatsapp(),
+      telefone: contato.telefoneExibicao
     };
   }
 };

@@ -6,7 +6,7 @@
         <h2 class="secao-titulo">Fale Comigo</h2>
         <div class="lista-contatos">
           <!-- WhatsApp -->
-          <a href="https://wa.me/5588999563800" target="_blank" rel="noopener" class="contato-link">
+          <a :href="whatsapp" target="_blank" rel="noopener" class="contato-link">
             <span class="contato-icon whatsapp-icon">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.75 13.96c.25.42.43.8.52 1.15.12.45.06.85-.12 1.18-.18.33-.48.6-.9.8-.42.2-.9.3-1.45.3-.58 0-1.18-.15-1.8-.45-.62-.3-1.28-.73-1.98-1.28-.7-.55-1.38-1.2-2-1.92s-1.18-1.5-1.65-2.32c-.48-.82-.78-1.7-.9-2.6-.12-.9-.02-1.68.3-2.3.3-.6.8-1.12 1.45-1.55.25-.18.48-.28.7-.33.22-.05.4-.05.55-.05.22 0 .45.02.68.05.22.03.45.1.68.2.22.1.42.25.6.45.18.2.32.42.42.68.1.25.15.52.15.8 0 .22-.03.45-.08.68-.05.22-.12.42-.2.6-.08.18-.18.35-.28.5-.1.15-.2.28-.28.4-.08.12-.12.2-.12.25s0 .12.03.2c.03.08.08.18.12.28.05.1.1.18.18.25.22.25.48.52.78.82.3.3.58.58.88.82.08.08.15.12.2.15s.12.05.18.05.12,0,.15-.03c.03-.03.08-.05.12-.08.1-.08.2-.15.3-.22.1-.08.2-.15.28-.22.1-.08.18-.12.25-.15.25-.15.5-.22.75-.22.25,0,.5.03.7.08.2.05.4.12.55.2.15.08.28.18.4.28.1.12.2.25.25.4zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.53 0 10-4.48 10-10S17.53 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path></svg>
             </span>
@@ -40,7 +40,8 @@
         </div>
         <span class="contato-msg">Agendamentos são feitos exclusivamente pelo WhatsApp.</span>
 
-        <h2 class="secao-titulo">Utilitários</h2>
+        <h2 class="secao-titulo">Suas fotos</h2>
+        <p class="contato-msg suas-fotos-msg">Já fez seu ensaio? Acesse e baixe suas fotos pela plataforma:</p>
         <div class="lista-contatos" style="margin: 0 auto;">
           <!-- Fotto -->
           <a href="https://www.fotto.com.br/mazinhafotografias" target="_blank" rel="noopener" class="contato-link">
@@ -77,7 +78,7 @@
         <br />
         <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
           <a href="https://linktr.ee/mazinhafotografias" target="_blank" rel="noopener">
-            <span style="font-size: 1.2rem; font-weight: 600; color: #3d2c2c;">Sua foto aqui!</span>
+            <span style="font-size: 1.05rem; font-weight: 600; color: #3d2c2c;">Todos os meus links:</span>
           </a>
           <a href="https://linktr.ee/mazinhafotografias" target="_blank" rel="noopener" class="contato-link" style="padding: 0.1rem 0.2rem;">
             <span class="contato-img-icon">
@@ -110,8 +111,13 @@
 </template>
 
 <script>
+import { linkWhatsapp } from '@/data/contato.js';
+
 export default {
-  name: 'Contato'
+  name: 'Contato',
+  data() {
+    return { whatsapp: linkWhatsapp() };
+  }
 };
 </script>
 <!--
@@ -469,6 +475,10 @@ export default {
   .contato-titulo {
     font-size: 1.3rem;
   }
+}
+.suas-fotos-msg {
+  display: block;
+  margin: -0.8rem 0 1.2rem;
 }
 .contato-img-icon {
   display: flex;

@@ -8,6 +8,7 @@
     "otimizar": "node scripts/otimizar-imagens.mjs",
     "prebuild": "node scripts/otimizar-imagens.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/gerar-paginas.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
