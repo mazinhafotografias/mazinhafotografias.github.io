@@ -27,6 +27,9 @@ npm run build     # gera a versão final em dist/
 - Título, texto e capa de cada álbum ficam em `src/data/albuns-info.js`. Álbum com a pasta vazia
   fica escondido do site sozinho e aparece quando a pasta ganhar fotos.
 - As fotos de capa dos álbuns também aparecem no topo da página inicial.
+- Antes de todo build, `scripts/otimizar-imagens.mjs` reduz automaticamente as fotos
+  grandes (até 1920 px no lado maior). Pode mandar a foto original da câmera.
+- Para otimizar sem fazer build: `npm run otimizar` (e depois faça commit das fotos já reduzidas).
 
 ## Onde mudar cada coisa
 
@@ -39,9 +42,6 @@ npm run build     # gera a versão final em dist/
 
 No build, `scripts/gerar-paginas.mjs` cria um HTML para cada página (`/sobre`, `/trabalhos/abc`...),
 além do `sitemap.xml` e do `robots.txt`. Os links antigos com `#` (ex.: `/#/sobre`) continuam funcionando.
-- Antes de todo build, `scripts/otimizar-imagens.mjs` reduz automaticamente as fotos
-  grandes (até 1920 px no lado maior). Pode mandar a foto original da câmera.
-- Para otimizar sem fazer build: `npm run otimizar` (e depois faça commit das fotos já reduzidas).
 
 ## Domínio
 
