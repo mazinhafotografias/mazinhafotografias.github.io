@@ -5,7 +5,7 @@ import path from 'path'
 
 export default defineConfig({
   
-  base: '/mazinhafotografias/',
+  base: "/",
   plugins: [vue()],
   resolve:{
     alias: {

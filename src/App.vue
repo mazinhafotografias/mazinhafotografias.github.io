@@ -1,105 +1,608 @@
 <template>
-  
   <div id="app">
-    
-    <header>
-      <div class="logo">Mazinha Fotografias
-        
+    <header class="topo-fixo novo-topo">
+      <div class="container-nav">      
+        <nav class="nav-bar" :class="{ 'nav-mobile': navMobileAberto }">          
+          <div class="nav-group nav-esq">
+            <router-link to="/" class="nav-link" @click.native="fecharNavMobile">Início</router-link>
+            <router-link to="/trabalhos" class="nav-link" @click.native="fecharNavMobile">Trabalhos</router-link>
+            <router-link to="/contato" class="nav-link" @click.native="fecharNavMobile">Contato</router-link>
+          </div>
+          <div class="logo-central">
+            <router-link to="/" class="logo-link" @click.native="fecharNavMobile">
+              <img :src="logo" alt="Mazinha Fotografias" class="logo-img"/>
+            </router-link>
+          </div>
+          <div class="nav-group nav-dir">
+            <router-link to="/sobre" class="nav-link" @click.native="fecharNavMobile">Sobre mim</router-link>
+          </div>
+          <a href="https://www.facebook.com/mazinha.nogueira" target="_blank" rel="noopener" class="icon-link">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <path fill="#1877F3" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 10.995 10.125 11.854v-8.385H7.078V12.07h3.047V9.412c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.513c-1.491 0-1.956.925-1.956 1.874v2.265h3.328l-.532 3.472h-2.796v8.385C19.612 23.068 24 18.092 24 12.073"/>
+              <path fill="#FFF" d="M16.671 15.542l.532-3.472h-3.328v-2.265c0-.949.465-1.874 1.956-1.874h1.513V5.978s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.658H7.078v3.462h3.047v8.385a12.07 12.0 0 0 0 1.875.144c.637 0 1.262-.05 1.875-.144v-8.385h2.796z"/>
+            </svg>
+          </a>
+          <a href="https://instagram.com/mazinhafotografias" target="_blank" rel="noopener" class="icon-link">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <radialGradient id="insta-gradient" cx="1.5" cy="1.5" r="1.5" gradientTransform="matrix(8 0 0 8 4 4)" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f9ce34"/>
+                <stop offset="50%" stop-color="#ee2a7b"/>
+                <stop offset="100%" stop-color="#6228d7"/>
+              </radialGradient>
+              <path fill="url(#insta-gradient)" d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.974-.974 2.241-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.775.131 4.602.414 3.635 1.381c-.967.967-1.25 2.14-1.309 3.417C2.013 8.332 2 8.741 2 12c0 3.259.013 3.668.072 4.948.059 1.277.342 2.45 1.309 3.417.967.967 2.14 1.25 3.417 1.309C8.332 23.987 8.741 24 12 24c3.259 0 3.668-.013 4.948-.072 1.277-.059 2.45-.342 3.417-1.309.967-.967 1.25-2.14 1.309-3.417.059-1.28.072-1.689.072-4.948 0-3.259-.013-3.668-.072-4.948-.059-1.277-.342-2.45-1.309-3.417-.967-.967-2.14-1.25-3.417-1.309C15.668.013 15.259 0 12 0zm0 5.838A6.162 6.162 0 0 0 5.838 12 6.162 6.162 0 0 0 12 18.162 6.162 6.162 0 0 0 18.162 12 6.162 6.162 0 0 0 12 5.838zm0 10.162A4 4 0 1 1 12 8a4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/5588999563800" target="_blank" rel="noopener" class="icon-link">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="12" fill="#25D366"/>
+              <path fill="#FFF" d="M10.52 3.48A11.78 11.78 0 0 0 12.01.25C6.13.25 1.01 5.37 1.01 11.25c0 1.99.52 3.94 1.51 5.67L.25 23.75l7.01-2.23a11.2 11.2 0 0 0 4.75 1.09h.01c5.88 0 10.99-5.12 10.99-11S18.89.25 12.01.25zm0 20.5c-1.53 0-3.03-.37-4.37-1.08l-.31-.16-4.16 1.32 1.36-4.05-.2-.32A9.25 9.25 0 0 1 2.01 11.25c0-5.01 4.08-9.09 9.09-9.09 5.01 0 9.09 4.08 9.09 9.09 0 5.01-4.08 9.09-9.09 9.09zm5.13-6.54c-.28-.14-1.65-.81-1.9-.9-.25-.09-.43-.14-.61.14-.18.28-.7.9-.86 1.08-.16.18-.32.2-.6.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.34.42-.51.14-.17.18-.29.28-.48.09-.19.05-.36-.02-.5-.07-.14-.61-1.47-.84-2.01-.22-.54-.45-.47-.61-.48-.16-.01-.36-.01-.56-.01-.19 0-.5.07-.76.36-.26.29-1 1-.97 2.43.03 1.43 1.04 2.81 1.19 3 .15.19 2.05 3.14 5.01 4.28.7.3 1.25.48 1.68.61.71.23 1.36.2 1.87.12.57-.09 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.11-.25-.18-.53-.32z"/>
+            </svg>
+          </a>
+        </nav>
+        <router-link to="/" class="logo-mobile-header">
+          <img :src="logo" alt="Mazinha Fotografias" class="logo-img-mobile"/>
+        </router-link>  
+        <button class="btn-mobile-nav" @click="navMobileAberto = !navMobileAberto" v-if="mostrarBotaoMobile">
+          <span v-if="!navMobileAberto">☰</span>
+          <span v-else>✕</span>
+        </button>
       </div>
-      <nav>
-        <a href="#servicos">Serviços</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#contato">Contato</a>
-        <a href="#agendamento">Agendamento</a>
-      </nav>
+
     </header>
-<h1>Nova versão do site publicada 🎉</h1>
+    <router-view />
+    <transition name="fade">
+      <button v-if="showScrollButton" @click="scrollToTop" class="btn-scroll-top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+      </button>
+    </transition>
 
+    <audio ref="backgroundMusic" loop>
+      <source src="/musica-fundo.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+    <div class="music-controls-wrapper">
+      <transition name="slide-fade-vertical">
+      <input 
+        v-if="isMusicPlaying"
+        type="range" 
+        min="0" 
+        max="1" 
+        step="0.01" 
+        v-model="volumeLevel" 
+        @input="setVolume"
+        class="volume-slider"
+      >
+      </transition>
+      
+      <button @click="toggleMusic" class="btn-music-toggle">
+        <svg v-if="!isMusicPlaying" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+      </button>
+    </div>
 
-    <section class="hero">
-      <h1>Capturando momentos com amor e sensibilidade</h1>
-      <p>Newborn | Studio | Eventos | Ensaios Externos</p>
-    </section>
-
-    <section id="servicos">
-      <h2>Serviços</h2>
-      <ul>
-        <li>👶 Newborn</li>
-        <li>📸 Ensaio em Estúdio</li>
-        <li>🎉 Eventos (aniversários, casamentos, batizados, etc.)</li>
-        <li>🌳 Ensaios Externos (gestantes, família, etc.)</li>
-      </ul>
-    </section>
-
-    <section id="galeria">
-      <h2>Galeria</h2>
-      <p>Em breve, algumas fotos incríveis por aqui!</p>
-    </section>
-
-    <section id="contato">
-      <h2>Contato</h2>
-      <p>📲 WhatsApp:
-        <a href="https://wa.me/5588999563800" target="_blank" rel="noopener">88 9 9956-3800</a>
-      </p>
-      <p>📷 Instagram:
-        <a href="https://instagram.com/mazinhafotografa" target="_blank" rel="noopener">@mazinhafotografa</a>
-      </p>
-    </section>
-
-    <section id="agendamento">
-      <h2>Agende seu ensaio</h2>
-      <form @submit.prevent="enviarFormulario">
-        <input type="text" v-model="form.nome" placeholder="Seu nome" required />
-        <input type="email" v-model="form.email" placeholder="Seu e-mail" required />
-        <input type="tel" v-model="form.telefone" placeholder="Seu telefone" required />
-        <select v-model="form.tipo" required>
-          <option value="">Tipo de Ensaio</option>
-          <option>Newborn</option>
-          <option>Studio</option>
-          <option>Eventos</option>
-          <option>Externos</option>
-        </select>
-        <input type="date" v-model="form.data" required />
-        <textarea v-model="form.mensagem" placeholder="Mensagem adicional"></textarea>
-        <button type="submit">Enviar</button>
-      </form>
-    </section>
-
-    <footer>
-      <p>&copy; 2025 Mazinha Fotografias. Todos os direitos reservados.</p>
-    </footer>
   </div>
 </template>
 
 <script>
-import logo from '@/assets/logo3.png'
+import logo from '../src/assets/logo3.png'
+import Sobre from '@/view/Sobre.vue'
+import Trabalhos from '@/view/Trabalhos.vue'
+import Contato from '@/view/Contato.vue'
+import Social from '@/view/Social.vue'
 
 export default {
   name: 'App',
+  components: {
+    Sobre,
+    Trabalhos,
+    Contato,
+    Social
+  },
   data() {
     return {
-      form: {
-        nome: '',
-        email: '',
-        telefone: '',
-        tipo: '',
-        data: '',
-        mensagem: ''
-      },
-      logo
+      navMobileAberto: false,
+      logo,
+      isMobile: window.innerWidth <= 900,
+      showScrollButton: false,
+      isMusicPlaying: false,
+      volumeLevel: 0.1
+
     };
   },
-  methods: {
-    enviarFormulario() {
-      console.log('Formulário enviado:', this.form);
-      alert('Formulário enviado com sucesso!');
-      // Aqui você pode integrar com um backend ou Google Forms futuramente.
+  computed: {
+    mostrarBotaoMobile() {
+      return this.isMobile;
     }
+  },
+  methods: {
+    fecharNavMobile() {
+      if (this.mostrarBotaoMobile) {
+        this.navMobileAberto = false;
+      }
+    },
+    scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    handleScroll() {
+      if(window.scrollY > 200) {
+        this.showScrollButton = true;
+      } else {
+        this.showScrollButton = false;
+      }
+    },
+    toggleMusic() {
+      const audio = this.$refs.backgroundMusic;
+      if (this.isMusicPlaying) {
+        audio.pause();
+      } else {
+        audio.play();
+      }
+      this.isMusicPlaying = !this.isMusicPlaying;
+    },
+    setVolume() {
+      const audio = this.$refs.backgroundMusic;
+      audio.volume = this.volumeLevel;
+    }
+
+  },
+  mounted() {
+    window.addEventListener('resize', () => {
+      this.isMobile = window.innerWidth <= 900;
+      if (!this.mostrarBotaoMobile) {
+        this.navMobileAberto = false;
+      }
+    });
+    window.addEventListener('scroll', this.handleScroll);
+    this.$nextTick(() => {
+      const audio = this.$refs.backgroundMusic;
+      audio.volume = this.volumeLevel;
+    });
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll);
   }
 };
 </script>
 
+
+
 <style scoped>
 @import "style.css";
-</style>
 
+.novo-topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  min-width: 0;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.10);
+  z-index: 1000;
+  backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid #f3e6e6;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.container-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+  padding: 0 2rem;
+  /*position: relative;*/
+
+}
+/*
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 2rem;
+  padding: 0 2.5rem;
+  min-width: 0;
+  background: transparent;
+  transition: all 0.3s;
+}*/
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centraliza os itens de link */
+  gap: 2rem;
+  width: 100%;
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+/*
+  .nav-esq {
+  justify-content: flex-end;
+  flex: 1 1 0;
+  }
+
+.nav-dir {
+  justify-content: flex-start;
+  flex: 1 1 1;
+}*/
+.logo-mobile-header {
+  display: none;
+}
+
+.logo-central {
+  /*
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  z-index: 2;*/
+  order: 0;
+}
+
+.logo-img {
+  height: 170px;
+  max-width: 500px;
+  margin: 0 2vw;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.07));
+  transition: height 0.2s, max-width 0.2s;
+}
+.nav-link {
+  font-weight: 500;
+  color: #3d2c2c;
+  text-decoration: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: 22px;
+  transition: background 0.18s, color 0.18s;
+  font-size: 1.13rem;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  letter-spacing: 0.01em;
+}
+.nav-link:hover {
+  background: #f3e6e6;
+  color: #c77b7b;
+}
+.icon-link {
+  display: flex;
+  align-items: center;
+  color: #3d2c2c;
+  margin-left: 0.5rem;
+  transition: color 0.18s, background 0.18s;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  padding: 0.3rem;
+}
+.icon-link:hover {
+  color: #fff;
+  background: #c77b7b;
+}
+.btn-mobile-nav {
+  display: none;
+}
+.hero {
+  margin-top: 120px;
+}
+body {
+  background: #f7f7f7;
+}
+
+.footer-custom {
+  position: relative;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 100vw;
+  background: linear-gradient(90deg, rgba(190,172,68,0.85) 0%, rgba(225,235,255,0.85) 50%, rgba(112,154,209,0.85) 100%);
+  z-index: 100;
+  padding: 0;
+  border-top: 1.5px solid #f3e6e6;
+  box-shadow: 0 -2px 16px rgba(238, 7, 7, 0.1);
+  overflow-x: hidden;
+}
+
+.footer-content {
+  max-width: auto;
+  margin: 0;
+  padding: 0.7rem 6.5rem 0.7rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-social {
+  display: flex;
+  gap: 2.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  transition: background 0.18s;
+  padding: 0.1rem;
+  background: none;
+}
+
+.footer-social a:hover {
+  background: #f3e6e6;
+}
+
+.footer-social svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer-info {
+  text-align: center;
+  font-size: 1rem;
+  color: #222;
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 400;
+}
+
+.footer-dot {
+  font-size: 1.2em;
+  color: #bbb;
+}
+
+.footer-info a {
+  color: #c77b7b;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-info a:hover {
+  text-decoration: underline;
+}
+
+/* Espaço inferior para não esconder conteúdo atrás do rodapé */
+#app {
+  padding-bottom: 60px;
+}
+
+@media (max-width: 1100px) {
+  .container-nav {
+    max-width: 98vw;
+    padding: 0 1vw;
+  }
+  .nav-bar {
+    padding: 0 1vw;
+  }
+  .logo-img {
+    height: 120px;
+    max-width: 140px;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .nav-bar .logo-central {
+  display: none;
+  }
+
+  .container-nav {
+    justify-content: space-between;
+    height: 70px;
+    padding: 0 1rem;
+  }
+  
+  .nav-bar {
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255,255,255,0.98);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.2rem;
+    z-index: 2000;
+    transform: translateY(-100vh);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    padding: 0;
+    
+  }
+
+  
+  .nav-bar.nav-mobile {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-group {
+    /*
+    flex-direction: column;
+    gap: 1.2rem;
+    */
+    display: contents;
+  }
+  .logo-img {
+    height: 50px;
+
+    margin: 0;
+  }
+
+
+  .btn-mobile-nav {
+    display: flex;
+    position: absolute;
+    
+    right: 18px;
+    z-index: 3000;
+    background: #c77b7b;
+    color: #fff;
+    border: none;
+    border-radius: 24px;  
+    padding: 0.4rem 1rem;
+    margin-right: 30px;
+    font-size: 1.2rem;
+/*    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);*/
+    cursor: pointer;
+    /*
+    transition: background 0.2s;*/
+  }
+  
+.logo-mobile-header{
+  display: block;
+}
+.logo-img-mobile{
+  width: 150px;
+}
+
+  .btn-mobile-nav:active {
+    background: #a05a5a;
+  }
+  .nav-link {
+    font-size: 1.1rem;
+    padding: 0.7rem 1.2rem;
+  }
+  .icon-link {
+    font-size: 1.3rem;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .novo-topo {
+    padding: 0.8rem 0.8rem;
+    background: rgba(255,255,255,0.5);
+  }
+  .container-nav {
+    height: 54px;
+  }
+  .logo-img-mobile {
+   
+    max-width: 100px;
+  }
+  .nav-link {
+    font-size: 0.97rem;
+    padding: 0.3rem 0.7rem;
+  }
+  .footer-content {
+    padding: 0.3rem 0.2rem;
+  }
+  .footer-info {
+    font-size: 0.87rem;
+  }
+  #app {
+    padding-bottom: 60px;
+  }
+}
+
+/* ============================================== */
+/* === ESTILO PARA O BOTÃO 'VOLTAR AO TOPO' === */
+/* ============================================== */
+
+.btn-scroll-top {
+  position: fixed; /* Fixa o botão na tela */
+  bottom: 2rem;    /* Distância da base */
+  right: 2rem;     /* Distância da direita */
+  z-index: 100;    /* Garante que fique sobre outros elementos */
+  
+  width: 50px;     /* Largura */
+  height: 50px;    /* Altura */
+  
+  background-color: #c77b7b; /* Cor principal do seu site */
+  color: #fff;              /* Cor do ícone */
+  
+  border: none;
+  border-radius: 50%; /* Deixa o botão perfeitamente redondo */
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-scroll-top:hover {
+  background-color: #a05a5a; /* Cor um pouco mais escura ao passar o mouse */
+  transform: translateY(-3px); /* Efeito de "levantar" */
+}
+
+/* --- Animação de Fade (aparecer e desaparecer suavemente) --- */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.btn-music-toggle {
+  position: fixed;
+  /* top: 9rem; Posicionado no canto superior esquerdo */
+  bottom: 2rem;
+  left: 2rem; /* Posicionado no canto inferior esquerdo */
+  z-index: 100;
+    
+  width: 50px; 
+  height: 50px;
+  
+  background-color: #c77b7b; /* Cor escura para diferenciar */
+  color: #fff;
+  
+  border: none;
+  border-radius: 50%;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-music-toggle:hover {
+  background-color: #a05a5a;
+  transform: scale(1.1);
+}
+.music-controls-wrapper {
+  position: fixed;
+  bottom: 5rem;
+  left: 2rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column; /* Organiza em coluna */
+  align-items: center;
+  
+}
+.volume-slider {
+  /* -webkit-appearance: none;  */
+  width:100px; /* Largura do slider */
+  height: 10px; /* Altura do slider */
+  border-radius: 10px; /* Bordas arredondadas */
+  background: #c77b7b; /* Cor de fundo */
+  cursor: pointer;
+  rotate: 270deg; /* Rotaciona o controle de volume */
+  margin-left: -1.55rem;
+  margin-bottom: 3.5rem;
+}
+
+</style>
