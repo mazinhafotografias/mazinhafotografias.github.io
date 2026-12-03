@@ -5,8 +5,8 @@
         <p class="hero-local">Fotógrafa em Quixadá-CE</p>
         <h1>Eternizando histórias há mais de 25 anos</h1>
         <p class="hero-descricao">
-          Olá! Sou a Mazinha. Fotografo gestantes, bebês, aniversários, formaturas, casamentos
-          e todos os momentos que merecem ser lembrados, sempre com muito carinho e capricho.
+          Olá! Sou a Mazinha, fotógrafa apaixonada por registrar gestantes, bebês, aniversários,
+          formaturas, casamentos e todos os momentos que merecem ser lembrados, sempre com muito carinho e capricho.
         </p>
         <div class="hero-botoes">
           <a :href="whatsapp" target="_blank" rel="noopener" class="botao botao-whatsapp">
@@ -31,7 +31,7 @@
     </section>
 
     <section class="servicos">
-      <h2>O que eu fotografo</h2>
+      <h2>Ensaios e eventos</h2>
       <ul class="servicos-lista">
         <li v-for="servico in servicos" :key="servico.pasta">
           <router-link v-if="servico.temAlbum" :to="'/trabalhos/' + servico.pasta" class="servico servico-link">
