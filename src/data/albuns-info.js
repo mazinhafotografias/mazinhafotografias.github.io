@@ -10,6 +10,13 @@
 
 export const albunsInfo = [
   {
+    pasta: 'natal',
+    cartao: 'Ensaio de Natal',
+    titulo: 'Ensaio de Natal',
+    capa: 'DSC_3784.JPG',
+    descricao: 'O encanto, o carinho e a magia do Natal eternizados em cenários temáticos preparados com todo capricho. Lembranças afetivas para celebrar o fim de ano com quem você ama.',
+  },
+  {
     pasta: 'gestante',
     cartao: 'Ensaio Gestante',
     titulo: 'Ensaio Gestante',
