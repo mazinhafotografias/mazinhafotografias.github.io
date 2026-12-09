@@ -46,35 +46,47 @@
       </p>
     </section>
 
-    <section class="depoimentos" v-if="depoimentos.length">
+    <section
+      class="depoimentos"
+      v-if="depoimentos.length"
+      @mouseenter="pausarCarrossel"
+      @mouseleave="retomarCarrossel"
+    >
       <h2>Carinho de quem já fotografou comigo</h2>
       <div
-        ref="trilhaDepoimentos"
-        class="depoimentos-trilha"
-        @scroll.passive="atualizarDepoimentoAtivo"
+        class="depoimentos-janela"
+        @touchstart.passive="inicioToqueDepoimento"
+        @touchend.passive="fimToqueDepoimento"
       >
-        <article
-          v-for="(item, i) in depoimentos"
-          :key="item.autor + i"
-          class="depoimento-card"
+        <div
+          class="depoimentos-trilha"
+          :style="{ transform: `translateX(-${depoimentoAtivo * 100}%)` }"
         >
-          <span class="depoimento-aspas" aria-hidden="true">“</span>
-          <p class="depoimento-texto">
-            {{ item.completo && expandidos[i] ? item.completo : item.texto }}
-          </p>
-          <button
-            v-if="item.completo"
-            type="button"
-            class="depoimento-toggle"
-            @click="alternarDepoimento(i)"
+          <div
+            v-for="(item, i) in depoimentos"
+            :key="item.autor + i"
+            class="depoimento-slide"
           >
-            {{ expandidos[i] ? 'Mostrar menos' : 'Ler depoimento completo' }}
-          </button>
-          <footer class="depoimento-autor">
-            <strong>{{ item.autor }}</strong>
-            <span v-if="item.contexto">{{ item.contexto }}</span>
-          </footer>
-        </article>
+            <article class="depoimento-card">
+              <span class="depoimento-aspas" aria-hidden="true">“</span>
+              <p class="depoimento-texto">
+                {{ item.completo && expandidos[i] ? item.completo : item.texto }}
+              </p>
+              <button
+                v-if="item.completo"
+                type="button"
+                class="depoimento-toggle"
+                @click="alternarDepoimento(i)"
+              >
+                {{ expandidos[i] ? 'Mostrar menos' : 'Ler depoimento completo' }}
+              </button>
+              <footer class="depoimento-autor">
+                <strong>{{ item.autor }}</strong>
+                <span v-if="item.contexto">{{ item.contexto }}</span>
+              </footer>
+            </article>
+          </div>
+        </div>
       </div>
 
       <div class="depoimentos-controles" v-if="depoimentos.length > 1">
@@ -129,44 +141,71 @@ export default {
       depoimentos,
       expandidos: {},
       depoimentoAtivo: 0,
+      carrosselPausado: false,
+      toqueDepoimentoX: null,
+      intervaloDepoimentos: null,
     };
+  },
+  computed: {
+    algumDepoimentoExpandido() {
+      return Object.values(this.expandidos).some(Boolean);
+    },
   },
   methods: {
     alternarDepoimento(indice) {
       this.expandidos[indice] = !this.expandidos[indice];
-    },
-    irParaDepoimento(indice) {
-      const trilha = this.$refs.trilhaDepoimentos;
-      const card = trilha?.children[indice];
-      if (!trilha || !card) return;
-      this.depoimentoAtivo = indice;
-      trilha.scrollTo({
-        left: card.offsetLeft - trilha.offsetLeft,
-        behavior: 'smooth',
-      });
-    },
-    rolarDepoimentos(direcao) {
-      const total = this.depoimentos.length;
-      const proximo = (this.depoimentoAtivo + direcao + total) % total;
-      this.irParaDepoimento(proximo);
-    },
-    atualizarDepoimentoAtivo() {
-      const trilha = this.$refs.trilhaDepoimentos;
-      if (!trilha || !trilha.children.length) return;
-      if (trilha.scrollLeft + trilha.clientWidth >= trilha.scrollWidth - 8) {
-        this.depoimentoAtivo = trilha.children.length - 1;
-        return;
+      if (this.algumDepoimentoExpandido) {
+        this.pararAutoplay();
+      } else {
+        this.iniciarAutoplay();
       }
-      let maisProximo = 0;
-      let menorDistancia = Infinity;
-      for (let i = 0; i < trilha.children.length; i++) {
-        const distancia = Math.abs(trilha.children[i].offsetLeft - trilha.offsetLeft - trilha.scrollLeft);
-        if (distancia < menorDistancia) {
-          menorDistancia = distancia;
-          maisProximo = i;
+    },
+    irParaDepoimento(indice, reiniciar = true) {
+      this.depoimentoAtivo = indice;
+      this.expandidos = {};
+      if (reiniciar) this.iniciarAutoplay();
+    },
+    rolarDepoimentos(direcao, reiniciar = true) {
+      const total = this.depoimentos.length;
+      if (total <= 1) return;
+      const proximo = (this.depoimentoAtivo + direcao + total) % total;
+      this.irParaDepoimento(proximo, reiniciar);
+    },
+    iniciarAutoplay() {
+      this.pararAutoplay();
+      if (this.depoimentos.length <= 1 || this.carrosselPausado || this.algumDepoimentoExpandido) return;
+      this.intervaloDepoimentos = setInterval(() => {
+        this.rolarDepoimentos(1, false);
+      }, 6500);
+    },
+    pararAutoplay() {
+      if (this.intervaloDepoimentos) {
+        clearInterval(this.intervaloDepoimentos);
+        this.intervaloDepoimentos = null;
+      }
+    },
+    pausarCarrossel() {
+      this.carrosselPausado = true;
+      this.pararAutoplay();
+    },
+    retomarCarrossel() {
+      this.carrosselPausado = false;
+      this.iniciarAutoplay();
+    },
+    inicioToqueDepoimento(evento) {
+      this.toqueDepoimentoX = evento.changedTouches[0].clientX;
+      this.pararAutoplay();
+    },
+    fimToqueDepoimento(evento) {
+      if (this.toqueDepoimentoX !== null) {
+        const distancia = evento.changedTouches[0].clientX - this.toqueDepoimentoX;
+        this.toqueDepoimentoX = null;
+        if (Math.abs(distancia) >= 45) {
+          this.rolarDepoimentos(distancia < 0 ? 1 : -1, true);
+          return;
         }
       }
-      this.depoimentoAtivo = maisProximo;
+      this.iniciarAutoplay();
     },
   },
   mounted() {
@@ -176,6 +215,10 @@ export default {
       js.src = 'https://embedsocial.com/cdn/ht.js';
       document.head.appendChild(js);
     }
+    this.iniciarAutoplay();
+  },
+  beforeUnmount() {
+    this.pararAutoplay();
   },
 };
 </script>
@@ -366,40 +409,36 @@ export default {
 }
 
 /* ===== Depoimentos ===== */
-.depoimentos-trilha {
-  display: flex;
-  gap: 1.5rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  align-items: stretch;
-  padding: 0.4rem 0.25rem 1rem;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+.depoimentos-janela {
+  max-width: 740px;
+  margin: 0 auto;
+  overflow: hidden;
 }
 
-.depoimentos-trilha::-webkit-scrollbar {
-  display: none;
+.depoimentos-trilha {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.depoimento-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.4rem 1rem;
 }
 
 .depoimento-card {
-  flex: 0 0 min(460px, 84vw);
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   text-align: left;
-  background: rgba(255, 255, 255, 0.72);
-  border-radius: 18px;
-  padding: 1.8rem 1.6rem 1.5rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  padding: 2rem 2.2rem 1.7rem;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-sizing: border-box;
-}
-
-.depoimento-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
 .depoimentos-controles {
