@@ -37,6 +37,7 @@ npm run build     # gera a versão final em dist/
 |---|---|
 | WhatsApp, e-mail, endereço, redes sociais | `src/data/contato.js` |
 | Álbuns (título, texto, capa) | `src/data/albuns-info.js` |
+| Depoimentos na página inicial | `src/data/depoimentos.js` |
 | Título e descrição de cada página (Google e WhatsApp) | `src/data/paginas.js` |
 | Dados da empresa para o Google | `index.html` (bloco `application/ld+json`) |
 

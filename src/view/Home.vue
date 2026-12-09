@@ -46,6 +46,34 @@
       </p>
     </section>
 
+    <section class="depoimentos" v-if="depoimentos.length">
+      <h2>Carinho de quem já fotografou comigo</h2>
+      <div class="depoimentos-grid">
+        <article
+          v-for="(item, i) in depoimentos"
+          :key="item.autor + i"
+          class="depoimento-card"
+        >
+          <span class="depoimento-aspas" aria-hidden="true">“</span>
+          <p class="depoimento-texto">
+            {{ item.completo && expandidos[i] ? item.completo : item.texto }}
+          </p>
+          <button
+            v-if="item.completo"
+            type="button"
+            class="depoimento-toggle"
+            @click="alternarDepoimento(i)"
+          >
+            {{ expandidos[i] ? 'Mostrar menos' : 'Ler depoimento completo' }}
+          </button>
+          <footer class="depoimento-autor">
+            <strong>{{ item.autor }}</strong>
+            <span v-if="item.contexto">{{ item.contexto }}</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
     <section class="instagram">
       <h2>Acompanhe no Instagram</h2>
       <div class="embedsocial-hashtag" data-ref="d2af451107cacea9281ee290e31d7c4679da5b2a"></div>
@@ -57,6 +85,7 @@
 import { albuns } from '@/data/albuns.js';
 import { albunsInfo } from '@/data/albuns-info.js';
 import { linkWhatsapp } from '@/data/contato.js';
+import { depoimentos } from '@/data/depoimentos.js';
 
 export default {
   name: 'Home',
@@ -66,7 +95,14 @@ export default {
       whatsapp: linkWhatsapp(),
       fotosDestaque: albuns.slice(0, 3),
       servicos: albunsInfo.map((info) => ({ ...info, temAlbum: comFotos.has(info.pasta) })),
+      depoimentos,
+      expandidos: {},
     };
+  },
+  methods: {
+    alternarDepoimento(indice) {
+      this.expandidos[indice] = !this.expandidos[indice];
+    },
   },
   mounted() {
     if (!document.getElementById('EmbedSocialHashtagScript')) {
@@ -210,11 +246,13 @@ export default {
 
 /* ===== Serviços ===== */
 .servicos,
+.depoimentos,
 .instagram {
   margin-top: 3.5rem;
 }
 
 .servicos h2,
+.depoimentos h2,
 .instagram h2 {
   font-size: 1.8rem;
   color: #3d2c2c;
@@ -262,6 +300,86 @@ export default {
   font-weight: 600;
 }
 
+/* ===== Depoimentos ===== */
+.depoimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.depoimento-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  padding: 1.8rem 1.6rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.depoimento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.depoimento-aspas {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3.2rem;
+  line-height: 0.7;
+  color: #c77b7b;
+  margin-bottom: 0.6rem;
+  user-select: none;
+}
+
+.depoimento-texto {
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #4d3d3d;
+  white-space: pre-line;
+}
+
+.depoimento-toggle {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #a05a5a;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.depoimento-toggle:hover {
+  color: #c77b7b;
+  border-color: transparent;
+}
+
+.depoimento-autor {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #f0dede;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.depoimento-autor strong {
+  font-size: 1rem;
+  color: #3d2c2c;
+}
+
+.depoimento-autor span {
+  font-size: 0.84rem;
+  color: #7a5c5c;
+}
+
 /* ===== Instagram ===== */
 .embedsocial-hashtag {
   width: 100%;
@@ -307,8 +425,12 @@ export default {
     height: 260px;
   }
   .servicos h2,
+  .depoimentos h2,
   .instagram h2 {
     font-size: 1.5rem;
+  }
+  .depoimento-card {
+    padding: 1.5rem 1.25rem 1.3rem;
   }
 }
 </style>
