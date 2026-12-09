@@ -48,7 +48,11 @@
 
     <section class="depoimentos" v-if="depoimentos.length">
       <h2>Carinho de quem já fotografou comigo</h2>
-      <div class="depoimentos-grid">
+      <div
+        ref="trilhaDepoimentos"
+        class="depoimentos-trilha"
+        @scroll.passive="atualizarDepoimentoAtivo"
+      >
         <article
           v-for="(item, i) in depoimentos"
           :key="item.autor + i"
@@ -71,6 +75,33 @@
             <span v-if="item.contexto">{{ item.contexto }}</span>
           </footer>
         </article>
+      </div>
+
+      <div class="depoimentos-controles" v-if="depoimentos.length > 1">
+        <button
+          type="button"
+          class="depoimento-seta"
+          aria-label="Depoimento anterior"
+          @click="rolarDepoimentos(-1)"
+        >‹</button>
+        <div class="depoimentos-pontos" role="tablist" aria-label="Escolher depoimento">
+          <button
+            v-for="(item, i) in depoimentos"
+            :key="'ponto-' + i"
+            type="button"
+            class="depoimento-ponto"
+            :class="{ ativo: depoimentoAtivo === i }"
+            :aria-label="`Ver depoimento de ${item.autor}`"
+            :aria-selected="depoimentoAtivo === i"
+            @click="irParaDepoimento(i)"
+          ></button>
+        </div>
+        <button
+          type="button"
+          class="depoimento-seta"
+          aria-label="Próximo depoimento"
+          @click="rolarDepoimentos(1)"
+        >›</button>
       </div>
     </section>
 
@@ -97,11 +128,45 @@ export default {
       servicos: albunsInfo.map((info) => ({ ...info, temAlbum: comFotos.has(info.pasta) })),
       depoimentos,
       expandidos: {},
+      depoimentoAtivo: 0,
     };
   },
   methods: {
     alternarDepoimento(indice) {
       this.expandidos[indice] = !this.expandidos[indice];
+    },
+    irParaDepoimento(indice) {
+      const trilha = this.$refs.trilhaDepoimentos;
+      const card = trilha?.children[indice];
+      if (!trilha || !card) return;
+      this.depoimentoAtivo = indice;
+      trilha.scrollTo({
+        left: card.offsetLeft - trilha.offsetLeft,
+        behavior: 'smooth',
+      });
+    },
+    rolarDepoimentos(direcao) {
+      const total = this.depoimentos.length;
+      const proximo = (this.depoimentoAtivo + direcao + total) % total;
+      this.irParaDepoimento(proximo);
+    },
+    atualizarDepoimentoAtivo() {
+      const trilha = this.$refs.trilhaDepoimentos;
+      if (!trilha || !trilha.children.length) return;
+      if (trilha.scrollLeft + trilha.clientWidth >= trilha.scrollWidth - 8) {
+        this.depoimentoAtivo = trilha.children.length - 1;
+        return;
+      }
+      let maisProximo = 0;
+      let menorDistancia = Infinity;
+      for (let i = 0; i < trilha.children.length; i++) {
+        const distancia = Math.abs(trilha.children[i].offsetLeft - trilha.offsetLeft - trilha.scrollLeft);
+        if (distancia < menorDistancia) {
+          menorDistancia = distancia;
+          maisProximo = i;
+        }
+      }
+      this.depoimentoAtivo = maisProximo;
     },
   },
   mounted() {
@@ -301,14 +366,25 @@ export default {
 }
 
 /* ===== Depoimentos ===== */
-.depoimentos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+.depoimentos-trilha {
+  display: flex;
   gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
   align-items: stretch;
+  padding: 0.4rem 0.25rem 1rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.depoimentos-trilha::-webkit-scrollbar {
+  display: none;
 }
 
 .depoimento-card {
+  flex: 0 0 min(460px, 84vw);
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -318,11 +394,72 @@ export default {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.8);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
 }
 
 .depoimento-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.depoimentos-controles {
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.depoimento-seta {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(199, 123, 123, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  color: #a05a5a;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.depoimento-seta:hover {
+  background: #c77b7b;
+  color: #fff;
+  border-color: #c77b7b;
+  transform: translateY(-1px);
+}
+
+.depoimentos-pontos {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.depoimento-ponto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(160, 90, 90, 0.3);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.depoimento-ponto:hover {
+  background: rgba(199, 123, 123, 0.65);
+  border-color: transparent;
+}
+
+.depoimento-ponto.ativo {
+  width: 26px;
+  background: #c77b7b;
 }
 
 .depoimento-aspas {
