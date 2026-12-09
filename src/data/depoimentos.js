@@ -9,6 +9,11 @@
 
 export const depoimentos = [
   {
+    autor: 'Alexandre',
+    texto:
+      'Amei, viu? Amei! Muito obrigado mais uma vez pela dedicação, carinho e atenção que você teve conosco. O pessoal também amou as fotos! Muito obrigado, viu, Mazinha! Até o próximo trabalho, se Deus quiser — vai demorar muito não!',
+  },
+  {
     autor: 'Edna',
     texto:
       'Você nos acompanha desde a minha gestação e, desde então, esteve presente registrando cada fase, cada sorriso, cada conquista e tantos momentos inesquecíveis da nossa família — e agora fotografando os 15 anos da Giovanna. Obrigada por transformar momentos em memórias eternas, por todo carinho, sensibilidade e dedicação. Mais do que fotografar, você conta a nossa história através das suas lentes.',
@@ -19,10 +24,5 @@ export const depoimentos = [
     autor: 'Gladia',
     texto:
       'Que carinho lindo! Muito obrigada pela lembrança e, principalmente, pela delicadeza e consideração. São gestos assim que tornam os nossos dias mais especiais e ficam guardados no coração. Que Deus retribua todo esse carinho, abençoando grandemente você e sua família!',
-  },
-  {
-    autor: 'Alexandre',
-    texto:
-      'Amei, viu? Amei! Muito obrigado mais uma vez pela dedicação, carinho e atenção que você teve conosco. O pessoal também amou as fotos! Muito obrigado, viu, Mazinha! Até o próximo trabalho, se Deus quiser — vai demorar muito não!',
   },
 ];

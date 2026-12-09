@@ -52,7 +52,7 @@
       @mouseenter="pausarCarrossel"
       @mouseleave="retomarCarrossel"
     >
-      <h2>Carinho de quem já fotografou comigo</h2>
+      <h2>Depoimentos de quem já fotografou comigo</h2>
       <div
         class="depoimentos-janela"
         @touchstart.passive="inicioToqueDepoimento"
