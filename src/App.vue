@@ -96,6 +96,9 @@ import logo from '../src/assets/logo3.png'
 import Rodape from '@/components/Rodape.vue'
 import { linkWhatsapp } from '@/data/contato.js'
 
+const MUSIC_STORAGE_KEY = 'mazinha_music_state'
+const MUSIC_RESUME_WINDOW_MS = 30 * 60 * 1000
+
 export default {
   name: 'App',
   components: { Rodape },
@@ -107,8 +110,9 @@ export default {
       isMobile: window.innerWidth <= 900,
       showScrollButton: false,
       isMusicPlaying: false,
-      volumeLevel: 0.1
-
+      volumeLevel: 0.1,
+      lastMusicSaveAt: 0,
+      pendingResumeHandler: null
     };
   },
   computed: {
@@ -132,20 +136,147 @@ export default {
         this.showScrollButton = false;
       }
     },
+    clearPendingMusicResume() {
+      if (!this.pendingResumeHandler) return;
+      window.removeEventListener('pointerdown', this.pendingResumeHandler);
+      window.removeEventListener('keydown', this.pendingResumeHandler);
+      this.pendingResumeHandler = null;
+    },
+    readMusicState() {
+      try {
+        const raw = localStorage.getItem(MUSIC_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    },
+    saveMusicState(playingOverride = null) {
+      const audio = this.$refs.backgroundMusic;
+      if (!audio) return;
+      const playing = playingOverride !== null ? Boolean(playingOverride) : !audio.paused;
+      try {
+        localStorage.setItem(
+          MUSIC_STORAGE_KEY,
+          JSON.stringify({
+            playing,
+            volume: Number(this.volumeLevel),
+            currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
+            updatedAt: Date.now()
+          })
+        );
+      } catch {
+        // Ignora erro de storage em navegação privada
+      }
+    },
+    handleMusicTimeUpdate() {
+      const now = Date.now();
+      if (now - this.lastMusicSaveAt >= 1000) {
+        this.lastMusicSaveAt = now;
+        this.saveMusicState(true);
+      }
+    },
+    handlePageHide() {
+      this.saveMusicState();
+    },
     toggleMusic() {
       const audio = this.$refs.backgroundMusic;
-      if (this.isMusicPlaying) {
+      if (!audio) return;
+      this.clearPendingMusicResume();
+      if (!audio.paused) {
         audio.pause();
+        this.isMusicPlaying = false;
+        this.saveMusicState(false);
       } else {
-        audio.play();
+        audio.volume = Number(this.volumeLevel);
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              this.isMusicPlaying = true;
+              this.saveMusicState(true);
+            })
+            .catch(() => {
+              this.isMusicPlaying = false;
+            });
+        } else {
+          this.isMusicPlaying = true;
+          this.saveMusicState(true);
+        }
       }
-      this.isMusicPlaying = !this.isMusicPlaying;
     },
     setVolume() {
       const audio = this.$refs.backgroundMusic;
-      audio.volume = this.volumeLevel;
-    }
+      if (!audio) return;
+      audio.volume = Number(this.volumeLevel);
+      this.saveMusicState();
+    },
+    restoreMusicState() {
+      const audio = this.$refs.backgroundMusic;
+      if (!audio) return;
+      const saved = this.readMusicState();
+      if (saved && typeof saved.volume === 'number' && !Number.isNaN(saved.volume)) {
+        this.volumeLevel = Math.min(1, Math.max(0, saved.volume));
+      }
+      audio.volume = Number(this.volumeLevel);
 
+      const shouldResume =
+        saved &&
+        saved.playing === true &&
+        typeof saved.updatedAt === 'number' &&
+        Date.now() - saved.updatedAt < MUSIC_RESUME_WINDOW_MS;
+
+      if (!shouldResume) return;
+
+      const targetTime = typeof saved.currentTime === 'number' && saved.currentTime > 0 ? saved.currentTime : 0;
+      const seekAndPlay = () => {
+        if (targetTime > 0) {
+          try {
+            audio.currentTime = targetTime;
+          } catch {
+            // Aguarda metadados se ainda não carregou
+          }
+        }
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            this.isMusicPlaying = true;
+            this.saveMusicState(true);
+          }).catch(() => {
+            this.isMusicPlaying = false;
+            this.pendingResumeHandler = (event) => {
+              if (event.target && event.target.closest && event.target.closest('.btn-music-toggle')) {
+                this.clearPendingMusicResume();
+                return;
+              }
+              this.clearPendingMusicResume();
+              audio.volume = Number(this.volumeLevel);
+              if (targetTime > 0 && audio.currentTime < 1) {
+                try { audio.currentTime = targetTime; } catch {}
+              }
+              audio.play().then(() => {
+                this.isMusicPlaying = true;
+                this.saveMusicState(true);
+              }).catch(() => {});
+            };
+            window.addEventListener('pointerdown', this.pendingResumeHandler, { once: true });
+            window.addEventListener('keydown', this.pendingResumeHandler, { once: true });
+          });
+        }
+      };
+
+      if (targetTime > 0 && audio.readyState < 1) {
+        audio.addEventListener(
+          'loadedmetadata',
+          () => {
+            try {
+              audio.currentTime = Math.min(targetTime, Math.max(0, (audio.duration || targetTime) - 0.5));
+            } catch {}
+          },
+          { once: true }
+        );
+      }
+      seekAndPlay();
+    }
   },
   mounted() {
     window.addEventListener('resize', () => {
@@ -155,13 +286,22 @@ export default {
       }
     });
     window.addEventListener('scroll', this.handleScroll);
+    window.addEventListener('pagehide', this.handlePageHide);
+    window.addEventListener('beforeunload', this.handlePageHide);
     this.$nextTick(() => {
       const audio = this.$refs.backgroundMusic;
-      audio.volume = this.volumeLevel;
+      if (!audio) return;
+      audio.addEventListener('play', () => { this.isMusicPlaying = true; });
+      audio.addEventListener('pause', () => { this.isMusicPlaying = false; });
+      audio.addEventListener('timeupdate', this.handleMusicTimeUpdate);
+      this.restoreMusicState();
     });
   },
   beforeUnmount() {
+    this.clearPendingMusicResume();
     window.removeEventListener('scroll', this.handleScroll);
+    window.removeEventListener('pagehide', this.handlePageHide);
+    window.removeEventListener('beforeunload', this.handlePageHide);
   }
 };
 </script>
@@ -446,6 +586,7 @@ body {
   
   width: 50px;     /* Largura */
   height: 50px;    /* Altura */
+  padding: 0;
   
   background-color: #c77b7b; /* Cor principal do seu site */
   color: #fff;              /* Cor do ícone */
@@ -465,6 +606,15 @@ body {
 .btn-scroll-top:hover {
   background-color: #a05a5a; /* Cor um pouco mais escura ao passar o mouse */
   transform: translateY(-3px); /* Efeito de "levantar" */
+}
+
+.btn-scroll-top:focus {
+  outline: none;
+}
+
+.btn-scroll-top:focus-visible {
+  outline: 2px solid #3d2c2c;
+  outline-offset: 2px;
 }
 
 /* --- Animação de Fade (aparecer e desaparecer suavemente) --- */
@@ -487,6 +637,7 @@ body {
     
   width: 50px; 
   height: 50px;
+  padding: 0;
   
   background-color: #c77b7b; /* Cor escura para diferenciar */
   color: #fff;
@@ -507,6 +658,22 @@ body {
   background-color: #a05a5a;
   transform: scale(1.1);
 }
+
+.btn-music-toggle:focus {
+  outline: none;
+}
+
+.btn-music-toggle:focus-visible {
+  outline: 2px solid #3d2c2c;
+  outline-offset: 2px;
+}
+
+.btn-music-toggle svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
 .music-controls-wrapper {
   position: fixed;
   bottom: 5rem;
@@ -523,6 +690,7 @@ body {
   height: 10px; /* Altura do slider */
   border-radius: 10px; /* Bordas arredondadas */
   background: #c77b7b; /* Cor de fundo */
+  accent-color: #c77b7b;
   cursor: pointer;
   rotate: 270deg; /* Rotaciona o controle de volume */
   margin-left: -1.55rem;
