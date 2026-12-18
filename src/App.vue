@@ -4,7 +4,7 @@
       <div class="container-nav">      
         <nav class="nav-bar" :class="{ 'nav-mobile': navMobileAberto }">          
           <div class="nav-group nav-esq">
-            <router-link to="/" class="nav-link" @click.native="fecharNavMobile">Início</router-link>
+            <router-link to="/" class="nav-link nav-link--inicio" @click.native="fecharNavMobile">Início</router-link>
             <router-link to="/trabalhos" class="nav-link" @click.native="fecharNavMobile">Trabalhos</router-link>
             <router-link to="/contato" class="nav-link" @click.native="fecharNavMobile">Contato</router-link>
           </div>
@@ -15,6 +15,7 @@
           </div>
           <div class="nav-group nav-dir">
             <router-link to="/sobre" class="nav-link" @click.native="fecharNavMobile">Sobre mim</router-link>
+            <a href="https://mazinhafotografias.com.br/links/" class="nav-link" @click="fecharNavMobile">Eventos</a>
           </div>
           <a href="https://www.facebook.com/mazinha.nogueira" target="_blank" rel="noopener" class="icon-link" aria-label="Facebook">
             <svg width="22" height="22" viewBox="0 0 24 24">
@@ -211,14 +212,14 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center; /* Centraliza os itens de link */
-  gap: 2rem;
+  gap: 1.5rem;
   width: 100%;
 }
 
 .nav-group {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 1rem;
 }
 /*
   .nav-esq {
@@ -264,11 +265,16 @@ export default {
   display: flex;
   align-items: center;
   min-width: 0;
+  white-space: nowrap;
   letter-spacing: 0.01em;
 }
-.nav-link:hover {
+.nav-link:hover,
+.nav-link:not(.nav-link--inicio).router-link-active {
   background: #f3e6e6;
   color: #c77b7b;
+}
+.nav-link:not(.nav-link--inicio).router-link-active {
+  font-weight: 600;
 }
 .icon-link {
   display: flex;
