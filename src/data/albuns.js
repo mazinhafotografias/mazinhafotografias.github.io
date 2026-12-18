@@ -17,11 +17,19 @@ function arquivosDaPasta(pasta) {
     .sort(ordemNatural.compare);
 }
 
+function semExtensao(nomeArquivo = '') {
+  return nomeArquivo.replace(/\.[^.]+$/, '').toLowerCase();
+}
+
 // Só os álbuns que têm pelo menos uma foto
 export const albuns = albunsInfo
   .map((info) => {
     const arquivos = arquivosDaPasta(info.pasta);
-    const caminhoCapa = arquivos.find((c) => c.split('/').at(-1) === info.capa) ?? arquivos[0];
+    const caminhoCapa =
+      (info.capa &&
+        (arquivos.find((c) => c.split('/').at(-1) === info.capa) ??
+          arquivos.find((c) => semExtensao(c.split('/').at(-1)) === semExtensao(info.capa)))) ||
+      arquivos[0];
     return {
       ...info,
       fotos: arquivos.map((c) => todasAsFotos[c]),
