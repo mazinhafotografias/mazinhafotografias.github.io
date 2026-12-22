@@ -5,7 +5,7 @@
         <nav class="nav-bar" :class="{ 'nav-mobile': navMobileAberto }">          
           <div class="nav-group nav-esq">
             <router-link to="/" class="nav-link nav-link--inicio" @click.native="fecharNavMobile">Início</router-link>
-            <router-link to="/trabalhos" class="nav-link" @click.native="fecharNavMobile">Trabalhos</router-link>
+            <a href="https://mazinhafotografias.com.br/links/" class="nav-link" @click="fecharNavMobile">Trabalhos</a>
             <router-link to="/contato" class="nav-link" @click.native="fecharNavMobile">Contato</router-link>
           </div>
           <div class="logo-central">
